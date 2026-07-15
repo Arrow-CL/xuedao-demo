@@ -286,7 +286,7 @@ const QUESTIONS = [
     id: "q4",
     title: "第4题 · 平行四边形向量",
     prompt: "在平行四边形ABCD中，E为AD中点，BE交AC于F，则 " + v("DF") + "=____（用" + v("AB") + "和" + v("AD") + "表示）",
-    answer: f("2","3") + v("AB") + "-" + f("1","3") + v("AD"),
+    answer: f("1","3") + v("AB") + "-" + f("2","3") + v("AD"),
     diagram: "q4-diagram",
     knowledgePoints: [
       "平行四边形向量关系：" + v("AC") + "=" + v("AB") + "+" + v("AD"),
@@ -305,17 +305,17 @@ const QUESTIONS = [
         ai: "对！F在AC上也在BE上，可以设 " + v("AF") + "=t" + v("AC") + "=t(" + bv("a") + "+" + bv("b") + ")，同时 " + v("AF") + "=" + v("AB") + "+s·" + v("BE") + "=" + bv("a") + "+s(-" + bv("a") + "+" + f("1","2") + bv("b") + ")。用系数相等能解出t，你试试？"
       },
       {
-        keywords: ["t=2/3","s=1/3","AF=2/3AC","三等分","系数相等"],
-        board: "解得 t=" + f("2","3") + "，即 " + v("AF") + "=" + f("2","3") + "(" + bv("a") + "+" + bv("b") + ")",
-        ai: "没错！对应系数相等：t=1-s 且 t=" + f("s","2") + "，解得t=" + f("2","3") + "，即F是AC上靠近C的三等分点（AF:FC=2:1）。现在 " + v("DF") + "=" + v("DA") + "+" + v("AF") + "，而" + v("DA") + "=-" + bv("b") + "，你代入算一下？"
+        keywords: ["t=1/3","s=2/3","AF=1/3AC","三等分","系数相等","t=1/3","靠近A"],
+        board: "解得 t=" + f("1","3") + "，即 " + v("AF") + "=" + f("1","3") + "(" + bv("a") + "+" + bv("b") + ")",
+        ai: "没错！对应系数相等：t=1-s 且 t=" + f("s","2") + "，解得t=" + f("1","3") + "，即F是AC上靠近A的三等分点（AF:FC=1:2）。现在 " + v("DF") + "=" + v("DA") + "+" + v("AF") + "，而" + v("DA") + "=-" + bv("b") + "，你代入算一下？"
       },
       {
-        keywords: ["DF=2/3a","DF=2/3","2/3a-1/3b","2a/3-b/3","DF=-b+2/3","DF=2/3a-1/3b"],
-        board: v("DF") + "=-" + bv("b") + "+" + f("2","3") + "(" + bv("a") + "+" + bv("b") + ")=" + f("2","3") + bv("a") + "-" + f("1","3") + bv("b"),
+        keywords: ["DF=1/3a","DF=1/3","1/3a-2/3b","a/3-2b/3","DF=-b+1/3","DF=1/3a-2/3b"],
+        board: v("DF") + "=-" + bv("b") + "+" + f("1","3") + "(" + bv("a") + "+" + bv("b") + ")=" + f("1","3") + bv("a") + "-" + f("2","3") + bv("b"),
         ai: null
       }
     ],
-    review: "思路很清晰，完全正确！<br><br>这道题是平行四边形+交点问题的经典题型：<br>1. 选取 " + v("AB") + "=" + bv("a") + "，" + v("AD") + "=" + bv("b") + " 作为基底；<br>2. 写出交点F所在的两条直线的向量表达式；<br>3. 利用共线条件设参数t和s，通过系数对应解出参数t=" + f("2","3") + "；<br>4. 得到F是AC的三等分点（AF:FC=2:1）；<br>5. 最后通过向量加法得到 " + v("DF") + "=" + f("2","3") + bv("a") + "-" + f("1","3") + bv("b") + "。<br><br>关键技巧：两条线相交，用参数表示+系数相等是万能方法。<br><br>🎉 恭喜完成第4题！全部题目已体验完毕！"
+    review: "思路很清晰，完全正确！<br><br>这道题是平行四边形+交点问题的经典题型：<br>1. 选取 " + v("AB") + "=" + bv("a") + "，" + v("AD") + "=" + bv("b") + " 作为基底；<br>2. 写出交点F所在的两条直线的向量表达式；<br>3. 利用共线条件设参数t和s，通过系数对应解出参数t=" + f("1","3") + "；<br>4. 得到F是AC的三等分点（AF:FC=1:2）；<br>5. 最后通过向量加法得到 " + v("DF") + "=" + f("1","3") + bv("a") + "-" + f("2","3") + bv("b") + "。<br><br>关键技巧：两条线相交，用参数表示+系数相等是万能方法。<br><br>🎉 恭喜完成第4题！全部题目已体验完毕！"
   }
 ];
 
@@ -332,18 +332,20 @@ const DIAGRAMS = {
     <text x="70" y="95" font-size="12" fill="#3b82f6" font-style="italic">CD=n</text>
     <text x="25" y="115" font-size="12" fill="#374151" font-style="italic">CA=m</text>
   </svg>`,
-  "q4-diagram": `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="40,160 160,160 220,60 100,60" fill="none" stroke="#374151" stroke-width="1.8"/>
-    <line x1="100" y1="60" x2="160" y2="160" stroke="#3b82f6" stroke-width="1.8"/>
-    <line x1="100" y1="60" x2="140" y2="110" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,3"/>
-    <circle cx="140" cy="110" r="4" fill="#ef4444"/><text x="147" y="105" font-size="14" fill="#dc2626" font-weight="600">F</text>
-    <circle cx="40" cy="160" r="4" fill="#374151"/><text x="25" y="182" font-size="14" font-weight="600">A</text>
-    <circle cx="160" cy="160" r="4" fill="#374151"/><text x="158" y="182" font-size="14" font-weight="600">B</text>
-    <circle cx="220" cy="60" r="4" fill="#374151"/><text x="225" y="53" font-size="14" font-weight="600">C</text>
+  "q4-diagram": `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="40,170 170,170 230,60 100,60" fill="none" stroke="#374151" stroke-width="1.8"/>
+    <line x1="40" y1="170" x2="230" y2="60" stroke="#3b82f6" stroke-width="1.8"/>
+    <line x1="170" y1="170" x2="70" y2="115" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <circle cx="103" cy="133" r="4" fill="#ef4444"/><text x="110" y="128" font-size="14" fill="#dc2626" font-weight="600">F</text>
+    <circle cx="40" cy="170" r="4" fill="#374151"/><text x="25" y="190" font-size="14" font-weight="600">A</text>
+    <circle cx="170" cy="170" r="4" fill="#374151"/><text x="168" y="190" font-size="14" font-weight="600">B</text>
+    <circle cx="230" cy="60" r="4" fill="#374151"/><text x="235" y="55" font-size="14" font-weight="600">C</text>
     <circle cx="100" cy="60" r="4" fill="#374151"/><text x="85" y="53" font-size="14" font-weight="600">D</text>
-    <circle cx="70" cy="110" r="4" fill="#22c55e"/><text x="52" y="115" font-size="14" fill="#16a34a" font-weight="600">E</text>
-    <text x="90" y="170" font-size="11" fill="#6b7280">AB=a</text>
-    <text x="48" y="100" font-size="11" fill="#6b7280">AD=b</text>
+    <circle cx="70" cy="115" r="4" fill="#22c55e"/><text x="50" y="120" font-size="14" fill="#16a34a" font-weight="600">E</text>
+    <text x="95" y="180" font-size="11" fill="#6b7280">AB=a</text>
+    <text x="40" y="110" font-size="11" fill="#6b7280">AD=b</text>
+    <text x="150" y="100" font-size="11" fill="#3b82f6">AC</text>
+    <text x="115" y="150" font-size="11" fill="#d97706">BE</text>
   </svg>`
 };
 
@@ -708,7 +710,7 @@ const DEMO_INPUTS = [
   // Q3
   ["因为(b-2a)和b垂直，所以数量积(b-2a)·b=0", "展开得|b|²-2a·b=0，所以a·b=|b|²/2", "|a+2b|=2，两边平方模长平方|a+2b|²=4", "展开后代入|a|=1和a·b=|b|²/2，得1+6|b|²=4", "6|b|²=3，|b|=√2/2"],
   // Q4
-  ["在平行四边形中，设AB=a，AD=b作为基底", "AC=a+b，E是中点所以BE=-a+1/2b", "设AF=tAC=a+sBE，由系数相等解得t=2/3三等分点", "DF=DA+AF=-b+2/3(a+b)=2/3a-1/3b"]
+  ["在平行四边形中，设AB=a，AD=b作为基底", "AC=a+b，E是中点所以BE=-a+1/2b", "设AF=tAC=a+sBE，由系数相等解得t=1/3三等分点", "DF=DA+AF=-b+1/3(a+b)=1/3a-2/3b"]
 ];
 
 function startAutoDemo() {
